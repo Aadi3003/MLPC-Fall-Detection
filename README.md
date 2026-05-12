@@ -1,7 +1,5 @@
 # ML-Based Fall Detection System using ESP32 + MPU6050
-
 ## Overview
-
 This project is a real-time fall detection system using machine learning, built with an ESP32 microcontroller and MPU6050 motion sensor.
 
 The system collects accelerometer and gyroscope data from the MPU6050, processes it using a trained MLPClassifier model, and detects human fall events in real time.
@@ -11,10 +9,7 @@ When a fall is detected:
 - After 3 seconds, the system escalates to emergency mode (solid LED)
 - The system can be manually reset using keyboard input
 
----
-
 # Features
-
 - Real-time motion data acquisition
 - ESP32 + MPU6050 sensor integration
 - Machine learning based fall detection
@@ -25,22 +20,15 @@ When a fall is detected:
 - Manual reset functionality
 - Dataset preprocessing and training pipeline included
 
----
-
 # Hardware Used
-
 - ESP32 Development Board
 - MPU6050 Accelerometer + Gyroscope Sensor
 - LED
 - Breadboard + jumper wires
 
----
-
 # Software & Libraries
-
 ## Python
 - Python 3.11 recommended
-
 ### Main Libraries
 - numpy
 - pandas
@@ -55,10 +43,7 @@ When a fall is detected:
 - I2Cdev.h
 - MPU6050.h
 
----
-
 # Project Structure
-
 ```text
 BTP2_Fall_Detection/
 │
@@ -95,10 +80,7 @@ BTP2_Fall_Detection/
 └── assets/
 ```
 
----
-
 # Dataset
-
 The dataset was created manually using recorded MPU6050 motion sessions.
 
 ## Data Collected
@@ -106,7 +88,6 @@ The dataset was created manually using recorded MPU6050 motion sessions.
   - ax
   - ay
   - az
-
 - Gyroscope:
   - gx
   - gy
@@ -122,15 +103,11 @@ The dataset was created manually using recorded MPU6050 motion sessions.
 - 5 non-fall sessions
 - Approximately 3300 rows per session
 
----
-
 # Machine Learning Model
-
 ## Model Used
 MLPClassifier (Multi-Layer Perceptron)
 
 ## Workflow
-
 Raw Sensor Data
 → Windowing
 → Feature Flattening
@@ -144,10 +121,7 @@ Raw Sensor Data
 ## Accuracy Achieved
 ~91%
 
----
-
 # Real-Time Detection Workflow
-
 1. ESP32 continuously reads MPU6050 data
 2. Sensor values are sent to Python over serial communication
 3. Python creates sliding windows of motion data
@@ -158,22 +132,15 @@ Raw Sensor Data
    - LED remains ON
 6. User can press `R` to reset the system
 
----
-
 # LED Alert States
-
 | State | LED Behavior |
 |------|------|
 | Normal | OFF |
 | Warning | Blinking |
 | Emergency | Solid ON |
 
----
-
 # Pin Connections
-
 ## MPU6050 → ESP32
-
 | MPU6050 | ESP32 |
 |---|---|
 | VCC | 3.3V |
@@ -182,90 +149,58 @@ Raw Sensor Data
 | SCL | GPIO22 |
 
 ## LED
-
 | LED | ESP32 |
 |---|---|
 | Positive | GPIO33 |
 | Negative | GND |
 
----
-
 # Installation
-
 ## 1. Clone Repository
-
 ```bash
 git clone <repository-link>
 ```
 
----
-
 ## 2. Create Virtual Environment
-
 ```bash
 python -m venv venv
 ```
 
----
-
 ## 3. Activate Environment
-
 ### Windows
-
 ```bash
 venv\Scripts\activate
 ```
 
----
-
 ## 4. Install Dependencies
-
 ```bash
 pip install -r requirements.txt
 ```
 
----
-
 # Running the Project
-
 ## Step 1
 Upload Arduino code to ESP32 using Arduino IDE.
-
----
 
 ## Step 2
 Connect ESP32 via USB.
 
----
-
 ## Step 3
 Run Python real-time prediction script.
-
 ```bash
 python realtime_predict.py
 ```
 
----
-
 # Controls
-
 | Key | Function |
 |---|---|
 | R | Reset System |
 
----
-
 # Important Notes
-
 - Recommended Python Version: 3.11
 - Close Arduino Serial Monitor before running Python
 - Only one application can access COM port at a time
 - Serial baud rate: 115200
 
----
-
 # Future Improvements
-
 - Buzzer and SMS alert system
 - Wireless communication
 - Mobile app integration
@@ -274,19 +209,12 @@ python realtime_predict.py
 - Real human activity datasets
 - Battery-powered wearable implementation
 
----
-
 # References
-
 - MPU6050 Documentation
 - ESP32 Documentation
 - Scikit-learn Documentation
 - Research papers included in `/docs`
 
----
-
 # Author
-
 B.Tech Project (BTP2)
-
 ML-Based Fall Detection System using ESP32 and MPU6050
