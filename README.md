@@ -119,7 +119,7 @@ This processed dataset was used for model training.
 - 10 recorded sessions
 - 5 fall sessions
 - 5 non-fall sessions
-- Approximately 3300 rows per session
+- Approximately 3300 rows
 
 # Machine Learning Model
 ## Model Used
