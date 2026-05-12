@@ -97,6 +97,24 @@ The dataset was created manually using recorded MPU6050 motion sessions.
 - falling
 - not-fall
 
+# Data Collection Methodology
+Sensor data was collected manually using the MPU6050 connected to the ESP32.
+The ESP32 continuously streamed accelerometer and gyroscope readings over serial communication.
+
+During recording:
+- `S` was used to mark normal/non-fall activity
+- `F` was used to mark fall activity
+
+The serial output was copied and stored into CSV files for dataset generation.
+Collected raw data was then processed using a custom Python windowing script.
+
+The windowing process:
+- grouped continuous motion samples into fixed-size windows
+- flattened the features
+- generated labeled training samples for the MLPClassifier
+
+This processed dataset was used for model training.
+
 ## Dataset Details
 - 10 recorded sessions
 - 5 fall sessions
