@@ -11,7 +11,7 @@ import keyboard
 
 print("\nLoading model...")
 
-model = joblib.load("fall_detection_model.pkl")
+model = joblib.load(r"model\fall_detection_model.pkl")
 
 print("Model loaded successfully.\n")
 

@@ -9,7 +9,7 @@ from sklearn.metrics import accuracy_score, classification_report
 # LOAD DATA
 # =========================
 
-df = pd.read_csv("windowed_dataset.csv")
+df = pd.read_csv("data\windowed_dataset.csv")
 
 # =========================
 # SPLIT FEATURES / LABELS
@@ -62,5 +62,5 @@ print(accuracy_score(y_test, y_pred))
 print("\nClassification Report:")
 print(classification_report(y_test, y_pred))
 
-joblib.dump(model, "fall_detection_model.pkl")
+joblib.dump(model, r"model\fall_detection_model.pkl")
 print("\nModel saved!")

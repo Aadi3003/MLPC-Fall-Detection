@@ -5,7 +5,7 @@ import numpy as np
 # LOAD CSV
 # =========================
 
-df = pd.read_csv("imu_data.csv")
+df = pd.read_csv(r"data\imu_data.csv")
 
 # =========================
 # SETTINGS
@@ -71,7 +71,7 @@ windowed_df = pd.DataFrame(windowed_data, columns=column_names)
 # SAVE OUTPUT
 # =========================
 
-windowed_df.to_csv("windowed_dataset.csv", index=False)
+windowed_df.to_csv("data\windowed_dataset.csv", index=False)
 
 print("DONE!")
 print(windowed_df.head())
